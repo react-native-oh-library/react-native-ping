@@ -11,8 +11,8 @@ This project is based on [react-native-ping@1.2.8](https://github.com/RoJoHub/re
 The version correspondence details are as follows:
 
 | Name | Version(Npm Address) | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | Source code address |
-| ---- | -------------------- | ------------------- | -------------------- | ------------------ | ------------------- | -------------------------- | ------------------- |
-| @react-native-ohos/react-native-ping | [~1.0.0](https://www.npmjs.com/package/@react-native-ohos/react-native-ping) | [Github Releases](https://github.com/react-native-oh-library/react-native-ping/releases) | 0.72.*/0.77.*/0.82.* | partially(0.72) | API20+ | 1.2.8 | [sig](https://github.com/react-native-oh-library/react-native-ping/tree/sig) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| @react-native-ohos/react-native-ping | [~1.0.0](https://www.npmjs.com/package/@react-native-ohos/react-native-ping) | [GitHub Releases](https://github.com/react-native-oh-library/react-native-ping/releases) | `0.72.*`, `0.77.*`, `0.82.*`, `0.84.*`, `0.86.*` | partially(0.72) | API20+ | 1.2.8 | [sig](https://github.com/react-native-oh-library/react-native-ping/tree/sig) |
 
 ## Introduction
 
@@ -37,10 +37,10 @@ yarn add @react-native-ohos/react-native-ping
 ## Link
 
 | Version | Supported Autolink | Supported RN Version |
-|------|--------------------|----------------------|
-| ~1.0.0 | partially(0.72) | 0.72/0.77/0.82 |
+| --- | --- | --- |
+| ~1.0.0 | partially(0.72) | 0.72, 0.77, 0.82, 0.84, 0.86 |
 
-Projects using AutoLink need to be configured according to this document, AutoLink framework guide: https://gitcode.com/CPF-RN/ohos_react_native/blob/main/docs/en/02-development/02-development-guide/autolinking.md
+Follow the Autolink guide to configure your project. <https://gitcode.com/CPF-RN/ohos_react_native/blob/main/docs/en/02-development/02-development-guide/autolinking.md>
 
 If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
 <details>
@@ -58,7 +58,7 @@ For more information about the purpose of this field, please refer to the [offic
 {
   "overrides": {
     "@rnoh/react-native-openharmony": "file:../node_modules/@react-native-oh/react-native-harmony/react_native_openharmony.har" // a locally available HAR package
-    // "@rnoh/react-native-openharmony": "~0.82.18" // ohpm version
+    // "@rnoh/react-native-openharmony": "0.82.18" // ohpm version
     // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
   }
 }
@@ -155,7 +155,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ### 4. Introducing RNReactNativePingPackage on the ArkTS Side
 
-Open `entry/src/main/ets/RNPackagesFactory.ts` and add the following code:
+Open `entry/src/main/ets/RNPackagesFactory.ets` and add the following code:
 
 ```diff
   ...
@@ -186,9 +186,9 @@ Then build and run the code.
 
 ### Compatibility
 
-This document is verified based on the following versions:
-
-1. RNOH: 0.72.59/0.77.18-1/0.82.7; SDK: HarmonyOS-6.0.0(API20); IDE: DevEco Studio 6.0.1.260; ROM: NEXT.0.0.71.
+1. RNOH 0.72.59 / 0.77.18-1 / 0.82.7, HarmonyOS SDK API 20, DevEco Studio 6.0.1.260, ROM NEXT.0.0.71.
+2. RNOH 0.84.2 (RN 0.84.1), HarmonyOS SDK API 26, DevEco Studio 26.0.0. The library example passed bundle and HAP builds.
+3. RNOH 0.86.1 (RN 0.86.3), HarmonyOS SDK API 26, DevEco Studio 26.0.0. The library example passed bundle and HAP builds.
 
 ### Permission Requirements
 
@@ -213,7 +213,7 @@ requestPermissions: [
 > [!TIP] Currently, this third-party library supports compilation in projects with `API20+` and running on ROMs with `API20+`.
 
 > [!TIP] The following features depend on APIs of specific versions. Compiling projects with or running on versions lower than the specified API version may cause some features to be restricted.
-1. Version 1.0.0 introduces [NetConn_ProbeResultInfo](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/capi-netconnection-netconn-proberesultinfo) to define the probe result information returned by the ping function. NetConn_ProbeResultInfo must be compiled in a project supporting `API20+` and run on a ROM supporting `API20+`. Running on lower versions will make the ping function of the start method unavailable.
+1. Version 1.0.0 introduced the system probe result structure. On `API20+` ROMs, Ping uses the system network probe. Version `1.0.1-beta.1` has an IPv4 socket fallback for earlier ROMs. [NetConn_ProbeResultInfo](https://developer.huawei.com/consumer/en/doc/harmonyos-references/capi-netconnection-netconn-proberesultinfo)
 
 ## Example
 
@@ -222,268 +222,64 @@ The following code shows the basic use scenario of the repository:
 > [!WARNING] The name of the imported repository remains unchanged.
 
 ```tsx
-// react-native-ping is used as an example.
-import React, { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  ActivityIndicator,
-  Alert,
-} from 'react-native';
+import React, {useState} from 'react';
+import {Text, TouchableOpacity, View} from 'react-native';
 import Ping from 'react-native-ping';
 
-const TestCase = ({
-  title,
-  description,
-  onPress,
-  isLoading,
-  result,
-}) => (
-  <View style={styles.testCaseContainer}>
-    <Text style={styles.testCaseTitle}>{title}</Text>
-    {description && <Text style={styles.testCaseDescription}>{description}</Text>}
-    <TouchableOpacity
-      style={[styles.testButton, isLoading && styles.disabledButton]}
-      onPress={onPress}
-      disabled={isLoading}
-    >
-      {isLoading ? (
-        <ActivityIndicator size="small" color="#FFFFFF" />
-      ) : (
-        <Text style={styles.testButtonText}>开始测试</Text>
-      )}
-    </TouchableOpacity>
-    {result !== null && <Text style={styles.testResult}>{result}</Text>}
-  </View>
-);
+export default function PingExample() {
+  const [rtt, setRtt] = useState<number | null>(null);
 
-interface TrafficStats {
-  receivedNetworkSpeed: number;
-  sendNetworkSpeed: number;
-  receivedNetworkTotal: number;
-  sendNetworkTotal: number;
-}
-
-interface TestResults {
-  [key: string]: string | null;
-}
-
-interface LoadingTests {
-  [key: string]: boolean;
-}
-
-const ReactNativePingDemo = () => {
-  const [loadingTests, setLoadingTests] = useState<LoadingTests>({});
-  const [testResults, setTestResults] = useState<TestResults>({});
-  const [trafficStats, setTrafficStats] = useState<TrafficStats | null>(null);
-  const [isLoadingTraffic, setIsLoadingTraffic] = useState(false);
-
-  const runTest = async (testId: string, testFunction: () => Promise<string>) => {
-    setLoadingTests(prev => ({ ...prev, [testId]: true }));
-    setTestResults(prev => ({ ...prev, [testId]: null }));
-
+  const handlePing = async () => {
     try {
-      const result = await testFunction();
-      setTestResults(prev => ({
-        ...prev,
-        [testId]: `测试结果: ${result}`,
-      }));
+      const value = await Ping.start('114.114.114.114');
+      setRtt(value);
     } catch (error) {
-      const errorMessage = error.code
-        ? `测试失败 (${error.code}): ${error.message}`
-        : `测试失败: ${error.message || '未知错误'}`;
-      setTestResults(prev => ({
-        ...prev,
-        [testId]: errorMessage,
-      }));
-    } finally {
-      setLoadingTests(prev => ({ ...prev, [testId]: false }));
+      setRtt(null);
+      console.error(error);
     }
   };
-
-  const runAllTests = async () => {
-    const testIds = [
-      'testGoogleDNS',
-      'test114DNS',
-      'testInvalidHost',
-      'testNoHost'
-    ];
-
-    for (const testId of testIds) {
-      if (!loadingTests[testId]) {
-        await runTest(testId, () => runSingleTest(testId));
-      }
-    }
-
-    Alert.alert('测试完成', '所有测试已执行完毕');
-  };
-
-  const runSingleTest = async (testId) => {
-    switch (testId) {
-      case 'testGoogleDNS':
-        return testPing('8.8.8.8', 'Google DNS');
-      case 'test114DNS':
-        return testPing('114.114.114.114', '114 DNS', { timeout: 5000 });
-      case 'testInvalidHost':
-        return testPing('invalid-host.example.com', '无效主机', { timeout: 5000 });
-      case 'testNoHost':
-        return testPing('', '未设置 host', { timeout: 5000 });
-      default:
-        throw new Error('未知测试');
-    }
-  };
-
-    const testPing = async (ipAddress: string, name: string, options: { timeout?: number } = {}) => {
-        try {
-            const start = Date.now();
-            const rtt = await Ping.start(ipAddress, options);
-            return `${name} - RTT: ${rtt}ms`;
-        } catch (e) {
-            return JSON.stringify(e.message)
-        }
-    };
-
-  const loadTrafficStats = async () => {
-    setIsLoadingTraffic(true);
-    try {
-      const stats = await Ping.getTrafficStats();
-      setTrafficStats(stats);
-    } catch (error) {
-      Alert.alert('获取流量统计失败', error.message);
-    } finally {
-      setIsLoadingTraffic(false);
-    }
-  };
-
-  useEffect(() => {
-    loadTrafficStats();
-  }, []);
 
   return (
-    <ScrollView style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>react-native-ping 演示</Text>
-        <Text style={styles.subtitle}>
-          高性能 ICMP Ping 控制器
-        </Text>
-      </View>
-
-      <View style={styles.sectionContainer}>
-        <Text style={styles.sectionTitle}>流量统计</Text>
-        {isLoadingTraffic ? (
-          <ActivityIndicator size="small" color="#007AFF" />
-        ) : trafficStats ? (
-          <View style={styles.statsContainer}>
-            <Text style={styles.statItem}>
-              接收速度: <Text style={styles.statValue}>{trafficStats.receivedNetworkSpeed}</Text>
-            </Text>
-            <Text style={styles.statItem}>
-              发送速度: <Text style={styles.statValue}>{trafficStats.sendNetworkSpeed}</Text>
-            </Text>
-            <Text style={styles.statItem}>
-              接收总量: <Text style={styles.statValue}>{trafficStats.receivedNetworkTotal}</Text>
-            </Text>
-            <Text style={styles.statItem}>
-              发送总量: <Text style={styles.statValue}>{trafficStats.sendNetworkTotal}</Text>
-            </Text>
-          </View>
-        ) : null}
-        <TouchableOpacity
-          style={styles.refreshButton}
-          onPress={loadTrafficStats}
-          disabled={isLoadingTraffic}
-        >
-          <Text style={styles.refreshButtonText}>刷新统计</Text>
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.sectionContainer}>
-        <Text style={styles.sectionTitle}>Ping 测试</Text>
-        <TestCase
-          title="Google DNS (8.8.8.8)"
-          description="测试 Google Public DNS 响应"
-          onPress={() => runTest('testGoogleDNS', () => runSingleTest('testGoogleDNS'))}
-          isLoading={loadingTests['testGoogleDNS']}
-          result={testResults['testGoogleDNS']}
-        />
-        <TestCase
-          title="114 DNS (114.114.114.114)"
-          description="测试 114 DNS 响应"
-          onPress={() => runTest('test114DNS', () => runSingleTest('test114DNS'))}
-          isLoading={loadingTests['test114DNS']}
-          result={testResults['test114DNS']}
-        />
-        <TestCase
-          title="无效主机"
-          description="测试无效主机地址"
-          onPress={() => runTest('testInvalidHost', () => runSingleTest('testInvalidHost'))}
-          isLoading={loadingTests['testInvalidHost']}
-          result={testResults['testInvalidHost']}
-        />
-
-        <TestCase
-          title="未设置 host"
-          description="未设置 host"
-          onPress={() => runTest('testNoHost', () => runSingleTest('testNoHost'))}
-          isLoading={loadingTests['testNoHost']}
-          result={testResults['testNoHost']}
-        />
-      </View>
-
-      <View style={styles.sectionContainer}>
-        <TouchableOpacity
-          style={[styles.runAllButton, Object.values(loadingTests).some(v => v) && styles.disabledButton]}
-          onPress={runAllTests}
-          disabled={Object.values(loadingTests).some(v => v)}
-        >
-          {Object.values(loadingTests).some(v => v) ? (
-            <ActivityIndicator size="small" color="#FFFFFF" />
-          ) : (
-            <Text style={styles.runAllButtonText}>运行所有测试</Text>
-          )}
-        </TouchableOpacity>
-      </View>
-    </ScrollView>
+    <View style={{flex: 1, justifyContent: 'center', padding: 16}}>
+      <TouchableOpacity onPress={handlePing}>
+        <Text>Ping</Text>
+      </TouchableOpacity>
+      <Text>{rtt === null ? 'RTT unavailable' : `RTT: ${rtt}ms`}</Text>
+    </View>
   );
-};
-
-export default ReactNativePingDemo;
+}
 ```
 
 ## How to Use
 
-**Ping test**
+**Ping a host**
 
-Call the start method to initiate an ICMP Ping to the specified IP address and return the round-trip time RTT (in milliseconds):
+```javascript
+import Ping from 'react-native-ping';
 
-```js
-const rtt = await Ping.start('8.8.8.8', { timeout: 5000 });
+Ping.start('114.114.114.114').then(rtt => console.log(rtt)).catch(console.error);
 ```
 
-**Traffic statistics**
+**Read traffic statistics**
 
-Call the getTrafficStats method to obtain network traffic statistics:
+```javascript
+import Ping from 'react-native-ping';
 
-```js
-const stats = await Ping.getTrafficStats();
-// stats.receivedNetworkSpeed / stats.sendNetworkSpeed / stats.receivedNetworkTotal / stats.sendNetworkTotal
+Ping.getTrafficStats().then(stats => console.log(stats)).catch(console.error);
 ```
 
 ## Available APIs
 
-> [!TIP] The "Platform" column indicates the platform on which the property is supported in the original third-party library.
+> [!TIP] The "Platform" column indicates where the original library supports the API.
 
-> [!TIP] "Yes" means the OpenHarmony platform supports this property; "No" means it is not supported; "Partially" means some capabilities of this property are supported. The usage method is the same across platforms, and the effect is consistent with that of iOS or Android.
+> [!TIP] The "OpenHarmony Platform Support" column uses "Yes", "No", and "partially". Usage is consistent across platforms, with behavior aligned with iOS or Android.
 
-### start
+### API
 
-| Name | Description | Parameter Type | Required | Platform | OpenHarmony Platform Support |
-| ---- | ----------- | -------------- | -------- | -------- | ---------------------------- |
-| ipAddress | IP address to ping | string | yes | All | Yes |
-| options | Timeout configuration | object | no | All | No |
+| Name | Type | Parameter Type | Return Value | Required | Platform | OpenHarmony Platform Support | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| start | function | `ipAddress: string, options?: PingOptions` | `Promise<number>` | `ipAddress` is required | Android/iOS | partially | Probes the IP address and returns RTT in milliseconds. On OpenHarmony, `options.timeout` sets the probe duration. `payloadSize` is iOS-only. |
+| getTrafficStats | function | / | `Promise<TrafficStats>` | No | Android/iOS | Yes | Reads device traffic totals and average transfer rates between successive calls. |
 
 ### getTrafficStats
 
@@ -516,36 +312,30 @@ None
 
 ## Directory Structure
 
-````
-/react-native-ping  # Project root directory
-├── react-native-ping               # Third-party library package directory
-│   ├── index.js                    # Entry file
-│   ├── index.d.ts                  # Type declaration file
-│   ├── internal                    # RN code
-│   │   └── NativePing.ts           # TurboModule Spec declaration
-│   ├── package.json                # Package configuration file
-│   └── harmony                     # Adapted third-party library code
-│       ├── RNPing.har              # HAR package
-│       └── RNPing                  # Core adapted code
-│           ├── index.ets           # Entry file of the adapted code
-│           ├── ts.ets              # TypeScript export entry
-│           ├── oh-package.json5    # Package management configuration file
-│           ├── build-profile.json5 # Build configuration file
-│           ├── hvigorfile.ts       # Hvigor build script
-│           └── src/main
-│               ├── cpp             # C++ adapted code (RNCPingPackage, PingTool, etc.)
-│               ├── ets             # ArkTS adapted code (RNReactNativePingPackage, RNReactNativePingTurboModule, etc.)
-│               ├── module.json5    # Module configuration file
-│               └── resources       # Resource files
-├── tester                          # RN Tester test project
-├── README.md                       # Chinese installation and usage guide
-└── README_en.md                    # English installation and usage guide
-````
+```text
+react-native-ping/
+├── react-native-ping/          # npm package and project delivery files
+│   ├── package.json
+│   ├── README.md
+│   ├── README_en.md
+│   ├── LICENSE
+│   ├── OAT.xml
+│   ├── COMMITTERS.md
+│   ├── index.js                # JavaScript entry
+│   ├── index.d.ts              # Type declarations
+│   └── harmony/
+│       ├── RNPing.har          # HarmonyOS HAR package
+│       └── RNPing/             # ArkTS and C++ sources
+├── example/                    # RNT and upstream demos
+├── tester/                     # Existing test project
+├── README.md
+└── README_en.md
+```
 
 ## How to Contribute
 
-If you find any problems during use, you can submit an [Issue](https://github.com/react-native-oh-library/react-native-ping/issues). Of course, we also welcome you to submit a [PR](https://github.com/react-native-oh-library/react-native-ping/pulls).
+If you find any problem when using react-native-ping, submit an [issue](https://github.com/react-native-oh-library/react-native-ping/issues) or a [PR](https://github.com/react-native-oh-library/react-native-ping/pulls).
 
 ## License
 
-This project is based on [The MIT License (MIT)](https://github.com/RoJoHub/react-native-ping/blob/master/LICENSE). Feel free to enjoy and participate in open source.
+The repository is based on [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-ping/blob/sig/react-native-ping/harmony/RNPing/LICENSE).

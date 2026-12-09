@@ -1,0 +1,43 @@
+{
+  "name": "react-native-ping-example",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "hdc rport tcp:8081 tcp:8081 && react-native start",
+    "postinstall": "node ./scripts/create-build-profile",
+    "fast-install-project": "cd ../react-native-ping && npm i --legacy-peer-deps && npm pack && cd ../example && npm i --legacy-peer-deps",
+    "fast:pkg": "npm run fast-install-project && npm run dev",
+    "pack:pkg": "cd ../react-native-ping && npm pack && cd ../example",
+    "codegen": "react-native codegen-harmony --rnoh-module-path ./harmony/entry/oh_modules/@rnoh/react-native-openharmony --cpp-output-path ./harmony/entry/src/main/cpp/generated",
+    "dev": "npm run codegen && react-native bundle-harmony --dev --minify=false",
+    "prod": "npm run codegen && react-native bundle-harmony --dev=false --minify=true"
+  },
+  "dependencies": {
+    "@react-native-ohos/react-native-ping": "file:../react-native-ping/react-native-ohos-react-native-ping-1.0.1-beta.1.tgz",
+    "react": "18.2.0",
+    "react-native": "0.72.5",
+    "@react-native-oh/react-native-harmony": "0.72.140",
+    "@react-native/codegen": "0.74.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@babel/runtime": "^7.25.0",
+    "json5": "^2.2.3",
+    "typescript": "5.5.4",
+    "@react-native-community/cli": "11.3.6",
+    "@react-native-community/cli-platform-android": "11.3.6",
+    "@react-native-community/cli-platform-ios": "11.3.6",
+    "@react-native/metro-config": "0.72.9",
+    "@types/react": "^18.0.24",
+    "metro-react-native-babel-preset": "0.73.9",
+    "@react-native-oh/react-native-harmony-cli": "0.72.140"
+  },
+  "overrides": {
+    "@react-native-community/cli": "11.3.6",
+    "@react-native/codegen": "0.74.0"
+  },
+  "engines": {
+    "node": ">=20.19.4"
+  }
+}

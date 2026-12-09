@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "React Native Ping entry module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "React Native Ping Example"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "React Native Ping Example"
+    }
+  ]
+}

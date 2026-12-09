@@ -1,0 +1,12 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "React Native Ping Example"
+    },
+    {
+      "name": "app_desc",
+      "value": "React Native Ping example"
+    }
+  ]
+}

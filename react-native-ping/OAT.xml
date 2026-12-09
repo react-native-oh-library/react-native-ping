@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <oatconfig>
+    <licensefile>LICENSE</licensefile>
+    <filefilterlist>
+      <filefilter name="copyrightPolicyFilter" desc="工程配置、生成文件和既有测试工程">
+        <filteritem type="filename" name="*.json5" desc="HarmonyOS 工程配置或模块清单"/>
+        <filteritem type="filename" name="hvigorfile.ts" desc="DevEco Studio 构建任务配置"/>
+        <filteritem type="filename" name=".npmignore" desc="npm 打包排除清单"/>
+        <filteritem type="filename" name=".clang-*" desc="C/C++ 工程工具配置"/>
+        <filteritem type="filepath" name="harmony/RNPing/BuildProfile.ets" desc="DevEco Studio 生成的构建信息"/>
+        <filteritem type="filepath" name="harmony/RNPing/src/main/cpp/generated/.*" desc="RNOH C++ Codegen 生成文件"/>
+        <filteritem type="filepath" name="harmony/RNPing/src/main/ets/generated/.*" desc="RNOH ArkTS Codegen 生成文件"/>
+        <filteritem type="filepath" name="harmony/RNPing/src/main/cpp/napi_init.cpp" desc="既有 HarmonyOS 原生源码版权头，保持上游声明"/>
+        <filteritem type="filepath" name="harmony/RNPing/src/main/cpp/tool/PingTool.cpp" desc="既有 HarmonyOS 原生源码版权头，保持上游声明"/>
+        <filteritem type="filepath" name="harmony/RNPing/src/main/cpp/tool/PingTool.h" desc="既有 HarmonyOS 原生源码版权头，保持上游声明"/>
+        <filteritem type="filepath" name="react-native-ping.podspec" desc="上游 iOS CocoaPods 清单"/>
+      </filefilter>
+      <filefilter name="defaultPolicyFilter" desc="无须添加源码许可证头的文件">
+        <filteritem type="filename" name="*.json5" desc="HarmonyOS 工程配置或模块清单"/>
+        <filteritem type="filename" name="hvigorfile.ts" desc="DevEco Studio 构建任务配置"/>
+        <filteritem type="filename" name=".npmignore" desc="npm 打包排除清单"/>
+        <filteritem type="filename" name=".clang-*" desc="C/C++ 工程工具配置"/>
+        <filteritem type="filepath" name="harmony/RNPing/BuildProfile.ets" desc="DevEco Studio 生成的构建信息"/>
+        <filteritem type="filepath" name="harmony/RNPing/src/main/cpp/generated/.*" desc="RNOH C++ Codegen 生成文件"/>
+        <filteritem type="filepath" name="harmony/RNPing/src/main/ets/generated/.*" desc="RNOH ArkTS Codegen 生成文件"/>
+        <filteritem type="filepath" name="react-native-ping.podspec" desc="上游 iOS CocoaPods 清单"/>
+      </filefilter>
+      <filefilter name="binaryFileTypePolicyFilter" desc="HAR 和示例工程资源">
+        <filteritem type="filepath" name="harmony/RNPing.har" desc="随 npm 发布的 HarmonyOS HAR"/>
+      </filefilter>
+    </filefilterlist>
+    <policylist>
+      <policy name="projectPolicy" desc="项目许可证">
+        <policyitem type="license" name="MIT" path=".*" desc="项目许可证"/>
+      </policy>
+      <policy name="projectPolicy" desc="兼容的许可证">
+        <policyitem type="compatibility" name="MIT" path=".*" desc="项目及上游文件使用 MIT 许可证"/>
+        <policyitem type="compatibility" name="Apache-2.0" path=".*" desc="保留 HarmonyOS 既有 Apache-2.0 文件声明"/>
+      </policy>
+    </policylist>
+  </oatconfig>
+</configuration>

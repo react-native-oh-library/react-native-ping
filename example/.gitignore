@@ -1,0 +1,14 @@
+node_modules/
+*.log
+.npm/
+harmony/build/
+harmony/entry/build/
+harmony/entry/oh_modules/
+.bundle/
+build/
+ios/build/
+android/build/
+*.hbc
+bundle.harmony.js
+
+package-lock.json

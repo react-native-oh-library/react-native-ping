@@ -12,9 +12,8 @@ The default `package.json` uses RN 0.82 and matches `package_0.82.json`. In a se
 Run these commands from the repository root for RN 0.86. For RN 0.84, copy `package_0.84.json` instead.
 
 ```sh
-cd react-native-ping
 npm pack
-cd ../example
+cd example
 cp package_0.86.json package.json
 npm install --legacy-peer-deps
 npm run dev

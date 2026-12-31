@@ -12,9 +12,8 @@
 以 RN 0.86 为例，在仓库根目录执行以下命令。构建 RN 0.84 时，复制 `package_0.84.json`。
 
 ```sh
-cd react-native-ping
 npm pack
-cd ../example
+cd example
 cp package_0.86.json package.json
 npm install --legacy-peer-deps
 npm run dev

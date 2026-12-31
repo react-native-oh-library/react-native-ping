@@ -140,7 +140,7 @@ const ReactNativePingDemo = () => {
   const runSingleTest = async (testId: string) => {
     switch (testId) {
       case 'testGoogleDNS':
-        return testPing('1.1.1.1', 'Google DNS');
+        return testPing('1.1.1.1', 'Cloudflare DNS');
       case 'test114DNS':
         return testPing('114.114.115.115', '114 DNS', { timeout: 5000 });
       case 'testInvalidHost':
@@ -214,8 +214,8 @@ const ReactNativePingDemo = () => {
       <View style={styles.sectionContainer}>
         <Text style={styles.sectionTitle}>Ping 测试</Text>
         <TestCase
-          title="Google DNS (1.1.1.1)"
-          description="测试 Google Public DNS 响应"
+          title="Cloudflare DNS (1.1.1.1)"
+          description="测试 Cloudflare Public DNS 响应"
           onPress={() => runTest('testGoogleDNS', () => runSingleTest('testGoogleDNS'))}
           isLoading={loadingTests['testGoogleDNS']}
           result={testResults['testGoogleDNS']}

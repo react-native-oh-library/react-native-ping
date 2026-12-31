@@ -313,23 +313,31 @@ None
 ## Directory Structure
 
 ```text
-react-native-ping/
-├── react-native-ping/          # npm package and project delivery files
-│   ├── package.json
-│   ├── README.md
-│   ├── README_en.md
-│   ├── LICENSE
-│   ├── OAT.xml
-│   ├── COMMITTERS.md
-│   ├── index.js                # JavaScript entry
-│   ├── index.d.ts              # Type declarations
-│   └── harmony/
-│       ├── RNPing.har          # HarmonyOS HAR package
-│       └── RNPing/             # ArkTS and C++ sources
-├── example/                    # RNT and upstream demos
-├── tester/                     # Existing test project
-├── README.md
-└── README_en.md
+/react-native-ping                                   # Project root (npm package root)
+├── harmony/                                         # HarmonyOS adaptation code
+│   ├── RNPing.har                                   # HarmonyOS HAR package
+│   └── RNPing/                                      # HarmonyOS module sources
+│       ├── index.ets                                # Module entry
+│       ├── ts.ets                                   # Package and TurboModule exports
+│       ├── oh-package.json5                         # HarmonyOS module dependency config
+│       └── src/main/
+│           ├── ets/                                 # ArkTS adapter code and codegen output
+│           ├── cpp/                                 # C++ adapter code, PingTool and codegen output
+│           └── module.json5                         # Module and permission config
+├── internal/                                        # TurboModule Spec
+│   └── NativePing.ts
+├── xts/                                             # Automated tests
+├── example/                                         # Gate example (rnt demo / upstream demo)
+├── index.js                                         # JavaScript entry
+├── index.d.ts                                       # Type declarations
+├── package.json                                     # Package metadata, files whitelist and scripts
+├── README.md                                        # Chinese documentation
+├── README_en.md                                     # English documentation
+├── CHANGELOG.md                                     # Version history
+├── README.OpenSource                                # Open source declaration
+├── COMMITTERS.md                                    # Maintainer list
+├── OAT.xml                                          # OAT self-check config
+└── LICENSE                                          # License
 ```
 
 ## How to Contribute
@@ -338,4 +346,4 @@ If you find any problem when using react-native-ping, submit an [issue](https://
 
 ## License
 
-The repository is based on [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-ping/blob/sig/react-native-ping/harmony/RNPing/LICENSE).
+The repository is based on [The MIT License (MIT)](https://github.com/RoJoHub/react-native-ping/blob/master/LICENSE).

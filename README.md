@@ -313,23 +313,31 @@ Ping.getTrafficStats().then(stats => console.log(stats)).catch(console.error);
 ## 目录结构
 
 ```text
-react-native-ping/
-├── react-native-ping/          # npm 包和项目交付文件
-│   ├── package.json
-│   ├── README.md
-│   ├── README_en.md
-│   ├── LICENSE
-│   ├── OAT.xml
-│   ├── COMMITTERS.md
-│   ├── index.js                # JS 入口
-│   ├── index.d.ts              # 类型声明
-│   └── harmony/
-│       ├── RNPing.har          # HarmonyOS HAR 包
-│       └── RNPing/             # ArkTS 和 C++ 源码
-├── example/                    # RNT 与源库示例
-├── tester/                     # 原有测试工程
-├── README.md
-└── README_en.md
+/react-native-ping                                   # 项目根目录（npm 包根）
+├── harmony/                                         # 鸿蒙适配代码
+│   ├── RNPing.har                                   # HarmonyOS HAR 包
+│   └── RNPing/                                      # 鸿蒙模块源码
+│       ├── index.ets                                # 模块入口
+│       ├── ts.ets                                   # Package 与 TurboModule 导出
+│       ├── oh-package.json5                         # 鸿蒙模块依赖配置
+│       └── src/main/
+│           ├── ets/                                 # ArkTS 适配代码与 codegen 产物
+│           ├── cpp/                                 # C++ 适配代码、PingTool 与 codegen 产物
+│           └── module.json5                         # 模块与权限配置
+├── internal/                                        # TurboModule Spec
+│   └── NativePing.ts
+├── xts/                                             # 自动化测试
+├── example/                                         # 门禁示例工程（rnt demo / 源库 demo）
+├── index.js                                         # JS 入口
+├── index.d.ts                                       # 类型声明
+├── package.json                                     # 包信息、files 白名单与脚本
+├── README.md                                        # 中文说明
+├── README_en.md                                     # 英文说明
+├── CHANGELOG.md                                     # 版本更新记录
+├── README.OpenSource                                # 开源软件声明
+├── COMMITTERS.md                                    # 维护者名单
+├── OAT.xml                                          # OAT 自检配置
+└── LICENSE                                          # 许可证
 ```
 
 ## 贡献代码
@@ -338,4 +346,4 @@ react-native-ping/
 
 ## 开源协议
 
-本项目基于 [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-ping/blob/sig/react-native-ping/harmony/RNPing/LICENSE)，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://github.com/RoJoHub/react-native-ping/blob/master/LICENSE)，请自由地享受和参与开源。
